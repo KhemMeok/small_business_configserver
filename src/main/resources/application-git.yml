@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    group:
+      git: []
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${GIT_URI:}
+          clone-on-start: true
+          default-label: main
+          ignore-local-ssh-settings: true
+          username: ${GIT_USERNAME:}
+          password: ${GIT_PASSWORD:}
+          search-paths: ${GIT_SEARCH_PATHS:.}

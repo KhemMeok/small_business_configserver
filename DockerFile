@@ -1,0 +1,18 @@
+FROM eclipse-temurin:v1
+
+RUN mkdir -p /app/resources
+RUN mkdir -p /app/jar
+
+WORKDIR /app
+
+# jar file app
+COPY target/*.jar app.jar
+
+# resources directory
+COPY src/main/resources /app/resources
+
+# Java options 
+ENV JAVA_OPTS="-XX:-UseContainerSupport -javaagent:/app/resources/jar/opentelemetry-javaagent-1.28.0.jar"
+
+# Entry point for the application
+ENTRYPOINT exec java $JAVA_OPTS -jar app.jar

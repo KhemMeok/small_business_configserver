@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@DREXA-SCAN2.hkl.com.kh:1521/cbsmockeoyrw #jdbc:oracle:thin:@10.235.62.8:1521/INHPDBUAT1
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: '{cipher}1312bd86c3217104b1439de6df79c9a4d355730c0c8e71ede71c6038b76f2dd5'
+    password: '{cipher}31c6242ef6efe2d4c3f34fca75d40dd0b931334936923c240932e9c3454e071077a49b7a8f0f147703d79be68038f5f4'
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+banner:
+  location: classpath:/banner/banner.txt
+server:
+  port: 8071
+  ssl:
+    key-alias: dba_api_seft_sign
+    key-store-type: PKCS12
+    key-store: ${SPRING_SSL_KEY_STORE:classpath:dba_api_seft_sign.p12}
+    key-store-password: "key12345678"

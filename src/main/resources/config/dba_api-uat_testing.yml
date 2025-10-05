@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    #url: jdbc:oracle:thin:@10.235.62.8:1521/INHPDBUAT1
+    url: jdbc:oracle:thin:@DREXA-SCAN2:1521/INHPDBUAT1
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: ITOAPP
+    password: Best4HaTtha$168!
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+banner:
+  location: classpath:/banner/banner.txt

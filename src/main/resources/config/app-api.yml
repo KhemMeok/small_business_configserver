@@ -1,0 +1,61 @@
+server:
+  port: 8071
+  # ssl:
+  #   key-alias: dba_api_seft_sign
+  #   key-store-type: PKCS12
+  #   key-store: ${SPRING_SSL_KEY_STORE:classpath:dba_api_seft_sign.p12}
+  #   key-store-password: "key12345678"
+  #   client-auth: none
+  banner:
+    location: classpath:/banner/banner.txt
+jwt:
+  secret: "Mykey@2024@kjl443311ll#$kkjjqq1213141"
+app:
+  admin:
+    default-username: "admin"
+    default-password: "admin"
+    default-email: "admin@hatthabank.com"
+spring:
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+logging:
+  level:
+    "com.dba.api.controller": DEBUG
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+  loki:
+    url: https://loki.my-company.com/loki/api/v1/push
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+    shutdown:
+      enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:
+    env: development
+    tags:
+      application: ${spring.application.name}
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+info:
+  name: ${info_name:}
+  description: ${info_description:}
+  version: ${info_version:}

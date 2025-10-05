@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${spring_datasource_url:}
+    username: ${spring_datasource_username:}
+    password: ${spring_datasource_password:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${spring_jpa_hibernate_ddl_auto:}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect

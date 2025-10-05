@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@DREXA-SCAN2:1521/INHPDBUAT1
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: ITOAPP
+    password: Best4HaTtha$168!
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+banner:
+  location: classpath:/banner/banner.txt
+server:
+  port: 8071
+  # ssl:
+  #   key-alias: dba_api_seft_sign
+  #   key-store-type: PKCS12
+  #   key-store: ${SPRING_SSL_KEY_STORE:classpath:dba_api_seft_sign.p12}
+  #   key-store-password: "key12345678"
+## config
+jwt:
+  secret: "Mykey@2024@kjl443311ll#$kkjjqq1213141"
